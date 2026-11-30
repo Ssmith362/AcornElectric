@@ -20,6 +20,10 @@
 export const legacyRedirects = [
   { from: "/about", to: "/" },
   { from: "/book-online", to: "/contact" },
+  { from: "/booking-calendar/demand-call", to: "/contact" },
+  { from: "/booking-calendar/home-inspection", to: "/contact" },
+  { from: "/booking-calendar/system-upgrade", to: "/contact" },
+  { from: "/booking-form", to: "/contact" },
   { from: "/portfolio", to: "/services" },
   { from: "/portfolio-collections/my-portfolio", to: "/services" },
   { from: "/portfolio-collections/my-portfolio/new-system-installations", to: "/services/new-home-electrical" },
