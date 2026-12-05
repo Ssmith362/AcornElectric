@@ -83,7 +83,7 @@ const savedEnv = { ...process.env };
 beforeEach(() => {
   sent = [];
   providerStatus = 200;
-  for (const k of ["MAIL_TRANSPORT", "LEADS_TO", "CAREERS_TO", "VERCEL_ENV"]) delete process.env[k];
+  for (const k of ["MAIL_TRANSPORT", "LEADS_TO", "CAREERS_TO", "SPAM_REVIEW_TO", "VERCEL_ENV"]) delete process.env[k];
   process.env.RESEND_API_KEY = "re_test_not_a_real_key";
   process.env.MAIL_FROM = "Acorn Electric website <website@send.example.test>";
   globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
@@ -263,6 +263,28 @@ describe("POST /api/inquiry", () => {
     }
     assert.equal(logged.length, 1);
     assert.doesNotMatch(logged[0], /Pat|pat@example|555|99201|buzzing/);
+  });
+
+  test("a sales pitch is labelled [Likely spam] and still reaches Acorn when no review inbox is set", async () => {
+    process.env.LEADS_TO = "eric@example.test";
+    const pitch = inquiry({ location: "Bronx, NY 10467", message: "We provide bid-ready electrical estimates and takeoffs." });
+    assert.equal((await handleInquiry(post("/api/inquiry", pitch))).status, 200);
+    assert.equal(sent.length, 1);
+    assert.match(String(sent[0].body.subject), /^\[Likely spam\] /);
+    assert.deepEqual(sent[0].body.to, ["eric@example.test"]);
+    assert.match(String(sent[0].body.text), /Spam check: Flagged: .*estimating pitch/);
+  });
+
+  test("with SPAM_REVIEW_TO set, a flagged request goes to review and a normal one still goes to Acorn", async () => {
+    process.env.LEADS_TO = "eric@example.test";
+    process.env.SPAM_REVIEW_TO = "review@example.test";
+    const pitch = inquiry({ message: "I have an inspirational photo of the look I'd like for my outlet." });
+    await handleInquiry(post("/api/inquiry", pitch));
+    await handleInquiry(post("/api/inquiry", inquiry()));
+    assert.deepEqual(sent[0].body.to, ["review@example.test"]);
+    assert.deepEqual(sent[1].body.to, ["eric@example.test"]);
+    assert.doesNotMatch(String(sent[1].body.subject), /Likely spam/);
+    assert.doesNotMatch(String(sent[1].body.text), /Spam check/);
   });
 
   test("missing email configuration answers 503", async () => {

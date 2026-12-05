@@ -18,6 +18,7 @@ import {
 import { clientIp, looksLikeBot, rateLimited } from "./guard.ts";
 import { sendMail, type Attachment } from "./mail.ts";
 import { validateApplication, validateInquiry } from "./rules.ts";
+import { screenInquiry } from "./screen.ts";
 
 /**
  * Request handlers for the two form endpoints. The route files only re-export
@@ -103,9 +104,16 @@ export async function handleInquiry(req: Request): Promise<Response> {
 
   if (Object.keys(errors).length) return json({ errors }, 422);
 
+  // Sales pitches and known scam scripts pass every bot check above, so the
+  // message itself is screened. Flagged requests are rerouted or labelled,
+  // never dropped: a real customer who trips a rule still reaches someone.
+  const screen = screenInquiry({ location: data.location, message: data.message, name: data.name });
+  const review = screen.flagged && !!process.env.SPAM_REVIEW_TO?.trim();
+  const subject = `Website inquiry: ${data.service || "General request"} (${data.name})`;
+
   const result = await sendMail({
-    to: "leads",
-    subject: `Website inquiry: ${data.service || "General request"} (${data.name})`,
+    to: review ? "review" : "leads",
+    subject: screen.flagged ? `[Likely spam] ${subject}` : subject,
     replyTo: data.email || undefined,
     rows: [
       ["Service page", data.service || "none (general form)"],
@@ -117,6 +125,7 @@ export async function handleInquiry(req: Request): Promise<Response> {
       ["Details", data.message],
       ["Attachments", attachments.length ? attachments.map((a) => a.filename).join(", ") : "none"],
       ["Sent from page", data.source || "unknown"],
+      ...(screen.flagged ? ([["Spam check", `Flagged: ${screen.reasons.join("; ")}`]] as [string, string][]) : []),
     ],
     attachments: attachments.length ? attachments : undefined,
   });

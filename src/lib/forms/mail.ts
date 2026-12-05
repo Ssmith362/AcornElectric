@@ -28,7 +28,7 @@ export type MailResult = "sent" | "unconfigured" | "failed";
 export type Attachment = { filename: string; content: string /* base64 */; contentType?: string };
 
 export type MailInput = {
-  to: "leads" | "careers";
+  to: "leads" | "careers" | "review";
   subject: string;
   rows: [string, string][];
   replyTo?: string;
@@ -39,7 +39,10 @@ type Env = Record<string, string | undefined>;
 
 export function recipients(kind: MailInput["to"], env: Env = process.env) {
   const leads = env.LEADS_TO?.trim() || site.email.value;
-  const list = kind === "careers" ? env.CAREERS_TO?.trim() || leads : leads;
+  // "review" is only used when SPAM_REVIEW_TO is set (see handleInquiry); the
+  // fallback to leads means a flagged request can never go nowhere.
+  const list =
+    kind === "careers" ? env.CAREERS_TO?.trim() || leads : kind === "review" ? env.SPAM_REVIEW_TO?.trim() || leads : leads;
   return list
     .split(",")
     .map((s) => s.trim())
