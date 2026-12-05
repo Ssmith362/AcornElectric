@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState, useSyncExternalStore } from "react";
 import { SERVICE_ATTACHMENTS } from "@/lib/forms/attachments";
 import { trackLead } from "@/lib/analytics";
+import { readFirstTouch } from "@/lib/first-touch";
 import { CONTACT_METHODS, LIMITS, contactRequirements, validateInquiry, type Errors } from "@/lib/forms/rules";
 import { mailto, site, tel } from "@/lib/site";
 import { AttachmentPicker, type PickedFile } from "./attachment-picker";
@@ -86,6 +87,12 @@ export function ServiceRequestForm({
     const fd = new FormData();
     for (const [k, v] of Object.entries(values)) fd.set(k, v);
     fd.set("source", source);
+    const touch = readFirstTouch();
+    if (touch) {
+      fd.set("landingPage", touch.landingPage);
+      fd.set("referrer", touch.referrer);
+      fd.set("campaign", touch.campaign);
+    }
     fd.set("startedAt", String(startedAt));
     fd.set("company_site", String(new FormData(e.currentTarget).get("company_site") ?? ""));
     for (const f of files) fd.append(SERVICE_ATTACHMENTS.field, f.file, f.file.name);

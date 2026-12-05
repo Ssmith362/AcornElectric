@@ -13,25 +13,29 @@
  * Sources for the current values are listed in docs/client-facts-checklist.md.
  */
 
-type Fact<T> = { value: T; verified: boolean; note?: string };
+// Sources live in comments, never in values: this object is imported by client
+// components, so anything stored here ships to every visitor's browser.
+type Fact<T> = { value: T; verified: boolean };
 
 export const site = {
   name: "Acorn Electric",
-  legalName: { value: "Acorn Electric LLC", verified: true, note: "Eric's email signature (Oct 16 2026): \"Owner- Acorn Electric LLC\"." } as Fact<string>,
+  // Source: Eric's email signature (Oct 16 2026): "Owner- Acorn Electric LLC".
+  legalName: { value: "Acorn Electric LLC", verified: true } as Fact<string>,
 
   /** Shown in copy as the person behind the business. Public license record. */
-  owner: { value: "Eric Beisley", verified: true, note: "Eric's email signature, Oct 16 2026." } as Fact<string>,
+  // Source: Eric's email signature, Oct 16 2026.
+  owner: { value: "Eric Beisley", verified: true } as Fact<string>,
 
   phone: {
     value: { display: "(509) 808-1925", e164: "+15098081925" },
     verified: true,
-    note: "Eric's email signature (Oct 16 2026), current website and license listing all agree.",
+    // Source: Eric's email signature (Oct 16 2026), current website and license listing all agree.
   } as Fact<{ display: string; e164: string }>,
 
   email: {
     value: "eric@callacornelectric.com",
     verified: true,
-    note: "Eric's business email (signature, Oct 16 2026). Form leads go wherever LEADS_TO points.",
+    // Source: Eric's business email (signature, Oct 16 2026). Form leads go wherever LEADS_TO points.
   } as Fact<string>,
 
   /**
@@ -54,7 +58,7 @@ export const site = {
   license: {
     value: "ACORNEL752C5",
     verified: true,
-    note: "WA L&I contractor lookup, Nov 17 2026: ACORN ELECTRIC LLC, Electrical Contractor, Active, expires 02/25/2027. Re-check before that date.",
+    // Source: WA L&I contractor lookup, Nov 17 2026: ACORN ELECTRIC LLC, Electrical Contractor, Active, expires 02/25/2027. Re-check before that date.
   } as Fact<string>,
 
   /**
@@ -74,7 +78,7 @@ export const site = {
       { label: "Sunday", dayCodes: ["Sunday"], display: "Closed", opens: null, closes: null },
     ],
     verified: true,
-    note: "Google Business Profile hours, confirmed by the owner (Nov 2026).",
+    // Source: Google Business Profile hours, confirmed by the owner (Nov 2026).
   } as Fact<{ label: string; dayCodes: string[]; display: string; opens: string | null; closes: string | null }[]>,
 
   /** No 24/7 or emergency promise anywhere on the site until this is confirmed. */
@@ -84,6 +88,16 @@ export const site = {
 
   /** Only genuine, confirmed Acorn profiles go here. Empty on purpose. */
   social: [] as { label: string; href: string }[],
+
+  /**
+   * Third-party directory listings that are about Acorn (found in the Dec 5
+   * 2026 audit; ChatGPT cites both). Used in schema sameAs only, not shown as
+   * social links. Add BBB here once its address matches the Google profile.
+   */
+  directoryProfiles: [
+    "https://www.buildzoom.com/contractor/acorn-electric-llc-spokane-wa",
+    "https://spokane.contractors/contractors/electrical/acorn-electric",
+  ] as string[],
 
   /** Google Business Profile links (found Oct 19, 2026). */
   google: {

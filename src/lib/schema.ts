@@ -31,9 +31,22 @@ export function businessSchema() {
     "@id": BUSINESS_ID,
     name: site.name,
     url: absoluteUrl("/"),
+    image: absoluteUrl("/images/acorn-truck-washington-water-power.webp"),
+    logo: absoluteUrl("/brand/acorn-logo-horizontal-640.webp"),
     ...(site.phone.verified ? { telephone: site.phone.value.e164 } : {}),
     ...(site.email.verified ? { email: site.email.value } : {}),
     ...(site.legalName.verified ? { legalName: site.legalName.value } : {}),
+    ...(site.owner.verified ? { employee: { "@type": "Person", name: site.owner.value, jobTitle: "Owner" } } : {}),
+    ...(site.license.verified
+      ? {
+          hasCredential: {
+            "@type": "EducationalOccupationalCredential",
+            credentialCategory: "Washington Electrical Contractor License",
+            identifier: site.license.value,
+            recognizedBy: { "@type": "GovernmentOrganization", name: "Washington State Department of Labor & Industries" },
+          },
+        }
+      : {}),
     ...(addr
       ? {
           address: {
@@ -54,8 +67,14 @@ export function businessSchema() {
             .map((h) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: h.dayCodes, opens: h.opens, closes: h.closes })),
         }
       : {}),
-    ...(site.social.length || site.google.profileUrl
-      ? { sameAs: [...site.social.map((s) => s.href), ...(site.google.profileUrl ? [site.google.profileUrl] : [])] }
+    ...(site.social.length || site.google.profileUrl || site.directoryProfiles.length
+      ? {
+          sameAs: [
+            ...site.social.map((s) => s.href),
+            ...(site.google.profileUrl ? [site.google.profileUrl] : []),
+            ...site.directoryProfiles,
+          ],
+        }
       : {}),
     hasOfferCatalog: {
       "@type": "OfferCatalog",

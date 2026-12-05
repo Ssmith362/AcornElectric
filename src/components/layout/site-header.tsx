@@ -5,12 +5,14 @@ import { site, tel } from "@/lib/site";
 import { MobileNav } from "./mobile-nav";
 import { primaryNav, serviceNav } from "./nav";
 
-/** Light paper header from the Option 4 design. Sticky, with a thin license strip on md+. */
+/** Light paper header from the Option 4 design. Sticky, with a thin license strip on md+.
+ * data-nosnippet keeps the strip, phone/request cluster and services panel out of Google snippets;
+ * the main nav links stay crawlable as normal. */
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-mist-50/95 backdrop-blur-md">
       {/* License strip: WA requires the contractor license on advertising. */}
-      <div className="hidden bg-night-950 text-mist-300 md:block">
+      <div data-nosnippet className="hidden bg-night-950 text-mist-300 md:block">
         <div className="container-x flex h-8 items-center justify-between gap-4">
           <p className="label-mono hidden text-[0.62rem] whitespace-nowrap lg:block">Electrician · Spokane, WA</p>
           <p className="label-mono ml-auto text-[0.62rem] whitespace-nowrap">
@@ -39,7 +41,7 @@ export function SiteHeader() {
                     </svg>
                   </Link>
                   {/* Opens on hover and on keyboard focus (focus-within), no JS. */}
-                  <div className="invisible absolute top-full left-1/2 w-[34rem] -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <div data-nosnippet className="invisible absolute top-full left-1/2 w-[34rem] -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-150 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                     <div className="border border-line bg-mist-50 p-2 shadow-[0_18px_46px_rgb(24_42_31/.12)]">
                       <p className="label-mono px-3 pt-2 pb-3 text-[0.62rem] text-copper-600">Electrical services</p>
                       <ul className="grid grid-cols-2 border-t border-line">
@@ -75,7 +77,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-4">
+        <div data-nosnippet className="flex items-center gap-2 sm:gap-4">
           <a href={tel} className="flex h-11 items-center gap-2 px-2 text-[0.9rem] font-medium text-ink hover:text-copper-600">
             <PhoneGlyph className="h-5 w-5 text-copper-600 sm:hidden" />
             <span className="sr-only sm:not-sr-only">{site.phone.value.display}</span>

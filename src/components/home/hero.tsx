@@ -40,18 +40,18 @@ export function Hero() {
 
         <div className="container-x relative -mt-6 pb-10 sm:-mt-10 sm:pb-14 md:mt-0 md:pt-28 md:pb-24">
           <div className="max-w-[38rem]">
-            <p className="label-mono text-volt-300" data-reveal>
-              Electrician · Spokane, WA
-            </p>
-            <h1
-              id="hero-title"
-              className="mt-4 text-[4rem] leading-[0.84] font-semibold tracking-[-0.045em] sm:mt-5 sm:text-[6rem] md:text-[clamp(5rem,9vw,8.75rem)]"
+            {/* The H1 is the small label: it names the trade for search while the big line stays the visual headline. */}
+            <h1 id="hero-title" className="label-mono text-volt-300" data-reveal>
+              Licensed electrician in Spokane, WA
+            </h1>
+            <p
+              className="mt-4 font-display text-[4rem] leading-[0.84] font-semibold tracking-[-0.045em] sm:mt-5 sm:text-[6rem] md:text-[clamp(5rem,9vw,8.75rem)]"
               data-reveal
             >
               Powering
               <br />
               <span className="text-volt-400">Spokane.</span>
-            </h1>
+            </p>
             <p className="mt-5 max-w-[27ch] font-display text-[1.4rem] leading-[1.13] font-semibold sm:mt-6 sm:text-[1.75rem] md:text-[1.9rem]" data-reveal>
               Taking care of the people behind every project.
             </p>

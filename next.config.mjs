@@ -11,7 +11,7 @@
 
 /**
  * 301s from the current site (callacornelectric.com, a Wix site at the time of
- * writing). ONLY URLs confirmed to exist are listed. Before launch, export the
+ * writing). Confirmed URLs are listed first; standard Wix patterns follow. Before launch, export the
  * full list of indexed URLs (Search Console → Pages, or a crawl) and map every
  * one here. See docs/handoff.md → "Redirects".
  *
@@ -38,6 +38,13 @@ export const legacyRedirects = [
   { from: "/services/recessed-lighting", to: "/services/lighting-installation#recessed-lighting" },
   { from: "/services/exterior-lighting", to: "/services/lighting-installation#exterior-lighting" },
   { from: "/services/attic-fan-installation", to: "/services/ceiling-fan-installation#attic-fans" },
+  // Standard Wix URLs not on the confirmed list (Dec 5 2026 audit). The
+  // catch-alls come after the exact entries above, which win because Next
+  // matches redirects in order.
+  { from: "/home", to: "/" },
+  { from: "/blank", to: "/" },
+  { from: "/booking-calendar/:slug*", to: "/contact" },
+  { from: "/service-page/:slug*", to: "/services" },
 ];
 
 /**

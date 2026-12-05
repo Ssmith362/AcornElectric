@@ -18,6 +18,8 @@ export const metadata = pageMetadata({
  *   - Rate limit: src/lib/forms/guard.ts keeps IP addresses in memory for up
  *     to 10 minutes; never saved.
  *   - Photos are re-encoded in the browser (src/lib/forms/compress-image.ts).
+ *   - src/lib/first-touch.ts keeps the visit's first page, referring site and
+ *     utm tags in sessionStorage; they go only into a submitted request email.
  *   - Google Analytics 4 records site usage and confirmed service inquiries.
  *     It may use cookies or similar technologies. Form contents and attachments
  *     are not sent to Google Analytics; fonts and images are self-hosted.
@@ -26,7 +28,7 @@ export const metadata = pageMetadata({
  * statements; see docs/client-facts-checklist.md for what Eric still confirms.
  * Not legal advice.
  */
-const UPDATED = "November 17, 2026";
+const UPDATED = "December 5, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -74,6 +76,11 @@ export default function PrivacyPage() {
                 address, browser type and the pages requested, to deliver the site and keep it secure. Our form code
                 briefly holds your IP address in memory to limit repeated submissions; it isn&apos;t saved. Error
                 logs record whether a message was sent, never what you wrote.
+              </p>
+              <p className="mt-3">
+                While you browse, your browser remembers the first page you visited on this site and the website that
+                sent you here, only until you close the tab. If you send a service request, those two details are
+                included in the email so we know how people find us. They aren&apos;t sent anywhere else.
               </p>
               <p className="mt-3">
                 We use Google Analytics 4 to understand which pages people visit and whether a service request was

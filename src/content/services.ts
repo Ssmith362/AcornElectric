@@ -9,7 +9,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "electrical-repair": {
     "image": "repair",
     "meta": {
-      "title": "Electrical Repair & Troubleshooting in Spokane | Acorn Electric",
+      "title": "Electrical Repair in Spokane, WA | Acorn Electric",
       "description": "Dead outlets, GFCI problems, flickering lights or tripping breakers in Spokane homes and businesses? Acorn Electric finds the cause and explains the repair."
     },
     "h1": "Electrical repair and troubleshooting in Spokane",
@@ -261,7 +261,8 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     ],
     "related": [
       "electrical-inspections",
-      "ev-charger-installation"
+      "ev-charger-installation",
+      "generator-installation"
     ],
     "sections": [
       {
@@ -407,7 +408,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "generator-installation": {
     "image": "generator",
     "meta": {
-      "title": "Generator Installation & Backup Power in Spokane | Acorn Electric",
+      "title": "Generator Installation in Spokane, WA | Acorn Electric",
       "description": "Generator installation and backup power in Spokane. Acorn Electric hooks it up safely so your fridge, lights and heat stay on when the power is out."
     },
     "h1": "Generator installation and backup power in Spokane",
@@ -1490,7 +1491,8 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     ],
     "related": [
       "electrical-panel-upgrades",
-      "subpanel-installation"
+      "subpanel-installation",
+      "generator-installation"
     ]
   },
   "subpanel-installation": {
@@ -1838,7 +1840,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "service-mast-repair": {
     "image": "mast",
     "meta": {
-      "title": "Service Mast Repair & Replacement in Spokane | Acorn Electric",
+      "title": "Service Mast Repair in Spokane, WA | Acorn Electric",
       "description": "Storm-bent or pulled-away service mast? We repair and replace masts, weatherheads and meter bases in Spokane and coordinate with your utility."
     },
     "h1": "Service mast repair and replacement in Spokane",

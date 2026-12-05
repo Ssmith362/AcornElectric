@@ -39,6 +39,10 @@ export type Inquiry = {
   message: string;
   contactMethod: string;
   source: string;
+  /** First page of the visit, its referring site and any utm tags (see lib/first-touch.ts). */
+  landingPage: string;
+  referrer: string;
+  campaign: string;
 };
 
 /** Which contact details a given preferred method makes required. */
@@ -57,6 +61,9 @@ export function validateInquiry(raw: Record<string, unknown>): { data: Inquiry; 
     message: clean(raw.message, LIMITS.message),
     contactMethod: clean(raw.contactMethod, LIMITS.short),
     source: clean(raw.source, LIMITS.short),
+    landingPage: clean(raw.landingPage, LIMITS.short),
+    referrer: clean(raw.referrer, LIMITS.short),
+    campaign: clean(raw.campaign, LIMITS.short),
   };
   const errors: Errors = {};
   if (!(CONTACT_METHODS as readonly string[]).includes(data.contactMethod)) data.contactMethod = "Phone call";

@@ -66,7 +66,7 @@ export function SiteFooter() {
             {communities.map((c) => (
               <li key={c.name}>
                 <Link
-                  href={c.page ? `/areas/${c.page}` : c.name === "Spokane" ? "/areas" : `/areas#${c.name.toLowerCase().replace(/\s+/g, "-")}`}
+                  href={c.page ? `/areas/${c.page}` : c.name === "Spokane" ? "/" : `/areas#${c.name.toLowerCase().replace(/\s+/g, "-")}`}
                   className="inline-block py-1.5 leading-snug hover:text-volt-300"
                 >
                   {c.name}

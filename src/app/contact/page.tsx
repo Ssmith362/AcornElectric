@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 import { mailto, site, tel } from "@/lib/site";
 
 export const metadata = pageMetadata({
-  title: "Contact Acorn Electric | Request Electrical Service in Spokane",
+  title: "Request Electrical Service in Spokane | Acorn Electric",
   description:
     "Request electrical service from Acorn Electric in Spokane. Call (509) 808-1925 or send the form with what's going on and we'll get back to you.",
   path: "/contact",

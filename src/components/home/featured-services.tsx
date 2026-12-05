@@ -18,7 +18,7 @@ export function FeaturedServices() {
   return (
     <section className="bg-mist-50 pt-12 pb-10 sm:pt-16 sm:pb-12 lg:pt-24 lg:pb-14" aria-labelledby="story-title">
       <div className="container-x">
-        <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 lg:items-end lg:gap-14">
+        <div className="grid gap-5 sm:gap-6 lg:grid-cols-12 lg:items-center lg:gap-14">
           <header className="lg:col-span-7" data-reveal>
             <h2 id="story-title" className="text-[1.85rem] leading-[1.02] font-bold sm:text-5xl lg:text-[3.4rem]">
               Still charging the Tesla at Fred Meyer?
@@ -26,7 +26,7 @@ export function FeaturedServices() {
           </header>
           <div className="lg:col-span-5" data-reveal>
             <p className="text-[1.05rem] leading-relaxed text-ink-soft sm:text-lg">
-              Your driveway could do that. We install EV chargers, upgrade panels, and tackle the electrical fixes you&apos;ve been putting off.
+              Your driveway could do that. We install EV chargers, upgrade panels, and tackle the electrical fixes you&apos;ve been putting off for homes and businesses all over Spokane. We handle the permit and deal with the power company, so you don&apos;t have to.
             </p>
           </div>
         </div>
