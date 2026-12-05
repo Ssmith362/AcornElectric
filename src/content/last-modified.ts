@@ -7,7 +7,7 @@
  * source files).
  */
 export const lastModified = {
-  home: "2026-11-18",
+  home: "2026-12-05",
   servicesIndex: "2026-10-26",
   servicePages: "2026-11-13",
   areasIndex: "2026-11-13",

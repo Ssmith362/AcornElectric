@@ -35,7 +35,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Acorn Electric | Electrician in Spokane, WA",
+    default: "Electrician in Spokane, WA | Acorn Electric",
     template: "%s | Acorn Electric",
   },
   description:

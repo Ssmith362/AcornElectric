@@ -7,7 +7,7 @@ import { Process } from "@/components/sections/process";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Acorn Electric | Electrician in Spokane, WA",
+  title: "Electrician in Spokane, WA | Acorn Electric",
   description:
     "Electrical repairs, upgrades and installations for Spokane homes and businesses. Call or send a request to Acorn Electric.",
   path: "/",
