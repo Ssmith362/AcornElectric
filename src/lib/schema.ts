@@ -8,7 +8,8 @@ import { site } from "./site";
 /**
  * JSON-LD builders. Rules, enforced here so no page can break them:
  *   - Unverified facts (see `verified` in src/lib/site.ts) are left out.
- *   - No street address until Acorn resolves which one is real.
+ *   - No street address until Acorn resolves which one is real; until then
+ *     the business address is city-level only (Spokane, WA).
  *   - No aggregateRating / review markup for Acorn's own reviews. Google
  *     treats self-serving review markup on a LocalBusiness as ineligible.
  *   - Opening hours only when confirmed; no prices or emergency claims.
@@ -47,18 +48,23 @@ export function businessSchema() {
           },
         }
       : {}),
-    ...(addr
+    // Google requires `address` on LocalBusiness. Until a street address is
+    // confirmed, send the city-level address the site already shows.
+    address: addr
       ? {
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: addr.street,
-            addressLocality: addr.city,
-            addressRegion: addr.region,
-            postalCode: addr.postalCode,
-            addressCountry: "US",
-          },
+          "@type": "PostalAddress",
+          streetAddress: addr.street,
+          addressLocality: addr.city,
+          addressRegion: addr.region,
+          postalCode: addr.postalCode,
+          addressCountry: "US",
         }
-      : {}),
+      : {
+          "@type": "PostalAddress",
+          addressLocality: site.baseCity,
+          addressRegion: site.region,
+          addressCountry: "US",
+        },
     areaServed: served(),
     ...(site.hours.verified
       ? {
