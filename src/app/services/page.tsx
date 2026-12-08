@@ -60,7 +60,7 @@ export default function ServicesPage() {
             <h2 id={`${g.id}-title`} className="text-[1.75rem] leading-tight sm:text-4xl">
               {g.title}
             </h2>
-            <ul className="mt-6 grid gap-x-10 gap-y-4 sm:mt-8 md:grid-cols-2 md:gap-y-12 xl:grid-cols-3">
+            <ul className="mt-6 grid gap-x-10 gap-y-4 sm:mt-8 md:grid-cols-2 md:gap-y-12 xl:grid-cols-4">
               {g.services.map((s, i) => (
                 <li key={s.slug} data-reveal style={{ ["--reveal-i" as string]: i % 3 }}>
                   <Link href={`/services/${s.slug}`} className="group grid grid-cols-[7.5rem_1fr] items-start gap-4 md:block">

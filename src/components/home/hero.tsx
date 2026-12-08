@@ -4,10 +4,10 @@ import { images } from "@/content/images";
 import { site, tel } from "@/lib/site";
 
 const ticket = [
-  { k: "Look & explain", v: "Before any quote" },
-  { k: "Permit", v: "Pulled by us when required" },
-  { k: "The work", v: "To code, cleaned up" },
-  { k: "Inspection", v: "Arranged when required" },
+  { k: "Licensed", v: "Washington electrical contractor" },
+  { k: "Permits", v: "Pulled when required" },
+  { k: "Inspected", v: "When the job requires it" },
+  { k: "Cleaned up", v: "And explained before we go" },
 ];
 
 /**
@@ -38,7 +38,7 @@ export function Hero() {
           className="hero-shade absolute inset-0 -z-10 hidden md:block"
         />
 
-        <div className="container-x relative -mt-6 pb-10 sm:-mt-10 sm:pb-14 md:mt-0 md:pt-28 md:pb-24">
+        <div className="container-x relative -mt-6 pb-24 sm:-mt-10 sm:pb-24 md:mt-0 md:pt-28 md:pb-24">
           <div className="max-w-[38rem]">
             {/* The H1 is the small label: it names the trade for search while the big line stays the visual headline. */}
             <h1 id="hero-title" className="label-mono text-volt-300" data-reveal>
@@ -53,10 +53,10 @@ export function Hero() {
               <span className="text-volt-400">Spokane.</span>
             </p>
             <p className="mt-5 max-w-[27ch] font-display text-[1.4rem] leading-[1.13] font-semibold sm:mt-6 sm:text-[1.75rem] md:text-[1.9rem]" data-reveal>
-              Taking care of the people behind every project.
+              Straight answers and clean work, from one dead outlet to a whole new panel.
             </p>
             <p className="mt-3 max-w-[48ch] text-[0.95rem] leading-[1.72] text-white/85 sm:mt-4" data-reveal>
-              Electrical repairs, upgrades, and installations for Spokane homes and businesses. Tell us what you&apos;re
+              Electrical repairs, upgrades and installations for Spokane homes and businesses. Tell us what you&apos;re
               working on. We&apos;ll explain your options and get it done right.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row" data-reveal>
@@ -84,7 +84,7 @@ export function Hero() {
       <section className="on-night bg-night-900 text-mist-100" aria-labelledby="ticket-title">
         <div className="container-x grid gap-5 py-6 lg:grid-cols-[minmax(11rem,0.55fr)_minmax(0,1.45fr)] lg:items-center lg:gap-9 lg:py-7">
           <div>
-            <p className="label-mono text-volt-400">How every job runs</p>
+            <p className="label-mono text-volt-400">What you can expect</p>
             <h2 id="ticket-title" className="mt-1 text-[2.1rem] leading-none font-semibold">
               Done right.
             </h2>

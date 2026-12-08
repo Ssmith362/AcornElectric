@@ -38,17 +38,14 @@ export const site = {
     // Source: Eric's business email (signature, Oct 16 2026). Form leads go wherever LEADS_TO points.
   } as Fact<string>,
 
-  /**
-   * DELIBERATELY UNSET. The current website shows 4615 E 6th Ave, Spokane
-   * Valley; Google reportedly shows 3707 E Decatur Ave #2, Spokane. Until Acorn
-   * says which is correct, and whether they want a public address at all
-   * (service-area business), no street address is published or put in schema.
-   */
-  address: null as null | {
-    street: string;
-    city: string;
-    region: string;
-    postalCode: string;
+  /** Public address shown on the Google Business Profile listing. */
+  address: {
+    street: "3707 E Decatur Ave, Suite 2",
+    city: "Spokane",
+    region: "WA",
+    postalCode: "99217",
+    latitude: 47.7142,
+    longitude: -117.355,
   },
 
   /** City used for "based in" copy. Safe either way: both candidates are Spokane-area. */
@@ -101,8 +98,7 @@ export const site = {
 
   /** Google Business Profile links (found Oct 19, 2026). */
   google: {
-    // Public Maps link for the listing (3707 E Decatur Ave #2 shows on it; the
-    // address itself is still unresolved, see docs/client-facts-checklist.md).
+    // Public Maps listing for the address above.
     profileUrl: "https://www.google.com/maps?cid=10070915066178567807" as string | null,
     reviewUrl: "https://www.google.com/maps?cid=10070915066178567807" as string | null,
   },

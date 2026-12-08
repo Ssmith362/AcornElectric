@@ -26,7 +26,7 @@ export function FeaturedServices() {
           </header>
           <div className="lg:col-span-5" data-reveal>
             <p className="text-[1.05rem] leading-relaxed text-ink-soft sm:text-lg">
-              Your driveway could do that. We install EV chargers, upgrade panels, and tackle the electrical fixes you&apos;ve been putting off for homes and businesses all over Spokane. We handle the permit and deal with the power company, so you don&apos;t have to.
+              We install EV chargers, upgrade panels and take care of the electrical fixes you&apos;ve been putting off. Homes and businesses all over Spokane.
             </p>
           </div>
         </div>

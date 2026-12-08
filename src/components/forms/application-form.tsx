@@ -163,17 +163,22 @@ export function ApplicationForm() {
         </Field>
 
         <Field id="ap-resume" label="Resume" optional hint={RESUME.label} error={errors.resume} className="sm:col-span-2">
-          <input
-            id="ap-resume"
-            ref={fileRef}
-            name="resume"
-            type="file"
-            accept={RESUME.accept}
-            onChange={() => setErrors((e) => ({ ...e, resume: checkFile() || "" }))}
-            aria-invalid={!!errors.resume}
-            aria-describedby={describedBy("ap-resume", errors.resume, RESUME.label)}
-            className="block w-full border border-dashed border-ink/25 bg-peach-50 p-3 text-sm file:mr-4 file:border-0 file:bg-ink file:px-4 file:py-2 file:font-semibold file:text-mist-50"
-          />
+          <div className={`relative flex min-h-16 items-center border border-dashed bg-peach-50 px-4 py-3 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-copper-500 ${errors.resume ? "border-danger" : "border-ink/30 hover:border-ink"}`}>
+            <input
+              id="ap-resume"
+              ref={fileRef}
+              name="resume"
+              type="file"
+              accept={RESUME.accept}
+              onChange={() => setErrors((e) => ({ ...e, resume: checkFile() || "" }))}
+              aria-invalid={!!errors.resume}
+              aria-describedby={describedBy("ap-resume", errors.resume, RESUME.label)}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            />
+            <span aria-hidden="true" className="font-semibold text-ink underline underline-offset-4">
+              {fileRef.current?.files?.[0]?.name || "Choose a resume or drop it here"}
+            </span>
+          </div>
         </Field>
       </fieldset>
 
@@ -197,7 +202,7 @@ export function ApplicationForm() {
         <button
           type="submit"
           disabled={state === "sending"}
-          className="inline-flex min-h-12 items-center justify-center gap-3 bg-ink px-7 font-semibold text-mist-50 transition-colors hover:bg-night-700 disabled:opacity-60"
+          className="inline-flex min-h-12 items-center justify-between gap-8 bg-volt-500 px-6 font-semibold text-night-950 transition-colors hover:bg-night-900 hover:text-mist-100 disabled:opacity-60"
         >
           {state === "sending"
             ? progress > 0 && progress < 1
@@ -206,7 +211,7 @@ export function ApplicationForm() {
             : state === "idle"
               ? "Send application"
               : "Try sending again"}
-          <span aria-hidden="true" className="h-2 w-2 rounded-full bg-volt-400 shadow-[0_0_8px_var(--color-volt-400)]" />
+          <span aria-hidden="true" className="text-base">↗</span>
         </button>
         <p className="text-xs text-ink-mute">
           Used only to consider you for work at Acorn. <Link href="/privacy" className="underline">Privacy</Link>

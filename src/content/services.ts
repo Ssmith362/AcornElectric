@@ -10,9 +10,9 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     "image": "repair",
     "meta": {
       "title": "Electrical Repair in Spokane, WA | Acorn Electric",
-      "description": "Dead outlets, GFCI problems, flickering lights or tripping breakers in Spokane homes and businesses? Acorn Electric finds the cause and explains the repair."
+      "description": "Dead outlets, tripping breakers or flickering lights in Spokane? Acorn Electric finds the actual cause and explains the repair before replacing parts."
     },
-    "h1": "Electrical repair and troubleshooting in Spokane",
+    "h1": "Electrical repairs in Spokane",
     "lede": "An outlet went dead, a breaker keeps tripping or the lights flicker when the furnace kicks on. We find the actual cause before replacing anything.",
     "problem": "Something electrical stopped working, or is acting strange.",
     "story": [
@@ -110,7 +110,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
         "a": "Usually an overloaded circuit, a fault in a device or appliance, or a wiring problem. Repeated tripping is the breaker doing its job, so it's worth finding out which."
       },
       {
-        "q": "Do you work on older homes with knob-and-tube or aluminum wiring?",
+        "q": "Do you work on older homes with knob and tube or aluminum wiring?",
         "a": "Yes. Older wiring needs particular care and the right materials. We'll tell you what we find and what your options are, including a full knob and tube rewire if it's time."
       },
       {
@@ -150,10 +150,10 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "electrical-panel-upgrades": {
     "image": "panel",
     "meta": {
-      "title": "Panel & Service Upgrades in Spokane | Acorn Electric",
-      "description": "Electrical panel replacement and 200 amp service upgrades in Spokane. Acorn Electric checks capacity, explains options and coordinates permits and utility work."
+      "title": "Panel Upgrades in Spokane, WA | Acorn Electric",
+      "description": "Panel replacement and 200-amp service upgrades in Spokane. Acorn Electric checks capacity, explains your options and handles permits and utility work."
     },
-    "h1": "Electrical panel and service upgrades in Spokane",
+    "h1": "Panel upgrades in Spokane",
     "lede": "Out of breaker space, dealing with an outdated panel, or adding equipment that needs more power? We check whether you need a panel replacement, a service upgrade, or a smaller change.",
     "problem": "Your electrical panel is full, old, or can't take what you want to add.",
     "story": [
@@ -267,7 +267,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     "sections": [
       {
         "id": "service-upgrades",
-        "title": "200 amp service upgrades and more power",
+        "title": "200-amp service upgrades and more power",
         "body": "A panel replacement changes the box on the wall. A service upgrade changes how much power the whole house can pull from the utility: the meter base, the service conductors, the main breaker and often the mast. Plenty of Spokane homes still run on 100-amp service or less, which was generous when they were wired and is tight today.",
         "items": [
           "A load calculation first: We add up what the house uses now and what you're planning, and confirm a service upgrade is actually the right answer. Sometimes load management or a smaller change will do.",
@@ -411,12 +411,12 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       "title": "Generator Installation in Spokane, WA | Acorn Electric",
       "description": "Generator installation and backup power in Spokane. Acorn Electric hooks it up safely so your fridge, lights and heat stay on when the power is out."
     },
-    "h1": "Generator installation and backup power in Spokane",
+    "h1": "Generator installation in Spokane",
     "lede": "When the power is out, a generator keeps your fridge, lights and heat running. We hook it up safely, whether you already own a generator or are just looking at backup power.",
     "problem": "You want the lights, fridge and heat to stay on when the power is out.",
     "story": [
       "A generator only helps if it's hooked up safely. The connection has to keep generator power from feeding back into the utility lines, and the setup has to match what you want to run.",
-      "Tell us what you have, or that you're still deciding. We'll go over the options and what the project involves, including any fuel or site work someone else would handle."
+      "Tell us what you have or what you're considering. We'll talk through the options and the electrical work, plus any fuel or site work someone else would handle."
     ],
     "signs": {
       "heading": "What do you want to keep running?",
@@ -433,15 +433,15 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       "steps": [
         {
           "title": "List the essential loads",
-          "body": "We review what you want powered and the starting requirements of equipment such as pumps."
+          "body": "Pumps need extra power to start, so we include that when we size the system."
         },
         {
           "title": "Review the connection",
-          "body": "We assess the panel and a suitable transfer switch or listed interlock where appropriate."
+          "body": "We'll check your panel and choose a safe way to switch between utility and generator power."
         },
         {
           "title": "Plan the whole project",
-          "body": "We explain the electrical work, the permit and anything others need to handle, like fuel lines or a pad."
+          "body": "We'll walk you through the electrical work, the permit and any fuel line or pad work someone else needs to handle."
         },
         {
           "title": "Install and check",
@@ -467,7 +467,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
         },
         {
           "title": "Permits and coordination",
-          "body": "We identify the electrical permit and inspection requirements and any work by other trades."
+          "body": "We'll tell you what permits are needed and what another trade will need to handle."
         }
       ]
     },
@@ -504,7 +504,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       },
       {
         "q": "Does a standby generator project include fuel and site work?",
-        "a": "The project can involve more than electrical work. We identify who handles fuel connections, equipment supply, placement and any pad or site work, and settle who does what before work starts."
+        "a": "Some parts of the project may fall outside our electrical work. Before we start, we'll agree on who is supplying the generator and handling fuel connections, placement and any pad or site work."
       }
     ],
     "related": [
@@ -517,7 +517,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     "image": "ceilingfan",
     "meta": {
       "title": "Ceiling & Attic Fan Installation in Spokane | Acorn Electric",
-      "description": "Ceiling and attic fan installation in Spokane. Ceiling fan replacement, attic fan wiring and controls, with support, wiring and ventilation needs explained first."
+      "description": "Ceiling and attic fan installation in Spokane. Acorn Electric checks the support, wiring and controls first and explains what your fan project needs."
     },
     "h1": "Ceiling and attic fan installation in Spokane",
     "lede": "From a replacement ceiling fan to electrical work for attic ventilation, we check the wiring and controls and explain what your project needs.",
@@ -567,11 +567,11 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
         },
         {
           "title": "Controls that match",
-          "body": "The fan motor and lights need compatible controls, not a standard dimmer used by guesswork."
+          "body": "The fan and light need controls designed to work with them."
         },
         {
           "title": "Outdoor conditions",
-          "body": "Covered patios still need appropriately rated equipment."
+          "body": "For a covered patio, we'll make sure the fan is rated for outdoor use."
         },
         {
           "title": "No surprises",
@@ -608,7 +608,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       },
       {
         "q": "Do you install fans on covered patios?",
-        "a": "We can review a covered patio installation. Send photos and the fan model so we can check the location and required equipment rating."
+        "a": "Yes. Send a photo and the fan model and we'll make sure it's rated for outdoors."
       },
       {
         "q": "Can you install a fan I already bought?",
@@ -616,7 +616,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       },
       {
         "q": "Do you install or replace attic fans in Spokane?",
-        "a": "Yes. Tell us whether you are replacing an existing fan or planning a new installation. We review the wiring, controls and access, then tell you what the electrical work involves and who handles any roof or ventilation work."
+        "a": "Yes. Let us know if you're replacing one or adding a new fan. We'll check the wiring and access, then explain who will handle any roof or vent work."
       },
       {
         "q": "Is an attic fan the same as a ceiling fan?",
@@ -632,12 +632,12 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       {
         "id": "attic-fans",
         "title": "Attic fan installation and replacement in Spokane",
-        "body": "For an attic fan installation or replacement, we check the electrical connection, controls and equipment. Roof or gable work and intake ventilation need to be settled before installation.",
+        "body": "If the attic fan needs a new roof or gable opening, we'll sort out who's cutting it before we start.",
         "items": [
-          "Electrical supply and wiring for a proposed attic fan, after the ventilation plan has been assessed.",
-          "Replacement of existing attic fan equipment, with access and mounting requirements checked first.",
-          "Thermostat or humidistat controls matched to the selected equipment.",
-          "Clear responsibility for intake ventilation, roof penetrations, flashing and other work beyond the electrical connection."
+          "We'll connect the fan once the ventilation plan and opening are ready.",
+          "For a replacement, we'll check the fan opening, access and mount first.",
+          "We'll connect controls that work with the fan you choose.",
+          "We do the wiring. If it needs roof work or more venting, we'll tell you up front who handles that."
         ]
       }
     ]
@@ -648,7 +648,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       "title": "Commercial Electrician in Spokane, WA | Acorn Electric",
       "description": "Commercial electrical service in Spokane: lighting, new circuits, panels and repairs for shops, offices and other business spaces. Call Acorn Electric."
     },
-    "h1": "Commercial electrician in Spokane",
+    "h1": "Commercial electrical in Spokane",
     "lede": "When something electrical goes wrong at your business, it costs you hours. We handle lighting, new circuits, panels and repairs for shops, offices and other commercial spaces, and we show up when we say we will.",
     "problem": "Your business needs a reliable electrician for lighting, circuits or repairs.",
     "story": [
@@ -751,15 +751,15 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "bathroom-fan-replacement": {
     "image": "bathroomfan",
     "meta": {
-      "title": "Bathroom Fan Replacement in Spokane | Acorn Electric",
-      "description": "Bathroom exhaust fan replacement and installation in Spokane. Acorn Electric checks wiring, controls and the ventilation setup before planning the work."
+      "title": "Bathroom Fan Replacement in Spokane, WA | Acorn Electric",
+      "description": "Bathroom fan replacement and installation in Spokane. Acorn Electric checks wiring, controls and venting before planning the work."
     },
     "h1": "Bathroom fan replacement in Spokane",
     "lede": "A loud fan, a dead motor or a bathroom that stays steamy? We assess the fan, electrical connection and ventilation setup before recommending a replacement.",
     "problem": "Your bathroom fan is noisy, has stopped working or isn't clearing moisture.",
     "story": [
-      "Replacing a bathroom fan can improve noise and operation, but a new motor can't fix a blocked or poorly routed exhaust duct. The fan and the path outdoors need to be considered together.",
-      "We check the electrical work and tell you what the installation involves. If the project needs duct changes, a new exterior opening or roof work, we identify who will handle those parts before you commit."
+      "A new fan can be a lot quieter and work better, but it can't fix a crushed or badly routed duct. The fan and the path outdoors need to be considered together.",
+      "We'll check the wiring and explain the plan. If the job needs duct changes, a new opening or roof work, we'll agree on who handles it before we start."
     ],
     "signs": {
       "heading": "Reasons to replace or check a bathroom fan",
@@ -780,7 +780,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
         },
         {
           "title": "Confirm the plan",
-          "body": "We discuss a suitable replacement and any duct, ceiling or roof coordination needed."
+          "body": "We'll choose a replacement and talk through any duct, ceiling or roof work it needs."
         },
         {
           "title": "Install and connect",
@@ -810,7 +810,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
         },
         {
           "title": "No surprises",
-          "body": "We settle roofing, ducting and finish repairs before work starts."
+          "body": "Before we start, we'll sort out who's handling any roof, duct or drywall work."
         }
       ]
     },
@@ -847,7 +847,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       },
       {
         "q": "Can you add a fan where there is none?",
-        "a": "Ask us about the location. A new installation needs a power supply and an exhaust route outdoors, with any ducting, roof or finish work settled beforehand."
+        "a": "A new fan needs power and a clear route to vent outdoors. We'll work out who is handling duct, roof or drywall work before we start."
       }
     ],
     "related": [
@@ -859,10 +859,10 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "lighting-installation": {
     "image": "recessed",
     "meta": {
-      "title": "Lighting Installation in Spokane | Acorn Electric",
+      "title": "Lighting Installation in Spokane, WA | Acorn Electric",
       "description": "Recessed lighting, fixture upgrades and exterior lighting in Spokane. Acorn Electric plans the wiring, controls and placement for your space."
     },
-    "h1": "Indoor and outdoor lighting installation in Spokane",
+    "h1": "Lighting installation in Spokane",
     "lede": "Better light where you cook, work, gather or walk after dark. We install and update indoor and outdoor lighting, with wiring and controls planned for the space.",
     "problem": "You need better lighting indoors, outside or in a newly remodeled space.",
     "story": [
@@ -1119,7 +1119,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     "image": "knob-tube",
     "meta": {
       "title": "Knob & Tube Replacement in Spokane | Acorn Electric",
-      "description": "Knob and tube wiring in your Spokane home? Acorn Electric finds what's still live, explains your options and rewires older homes with care for the plaster and trim."
+      "description": "Knob and tube wiring in your Spokane home? Acorn Electric finds what's still live, explains your options and rewires with care for plaster and trim."
     },
     "h1": "Knob and tube replacement in Spokane",
     "lede": "You love the old house. The original wiring, not so much. Maybe an inspector flagged it, maybe your insurer asked, or maybe you just want to stop wondering. We'll find out what's really in the walls and replace it without wrecking the character you bought the house for.",
@@ -1212,7 +1212,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     "faqs": [
       {
         "q": "Is knob and tube wiring illegal in Washington?",
-        "a": "Existing knob and tube isn't automatically required to be removed, but it can't be extended, it must not be covered by insulation, and many insurers won't cover a home with live knob and tube. Most owners replace it for those reasons."
+        "a": "Existing knob and tube isn't automatically required to be removed, but it can't be extended, it must not be covered by insulation, and some insurers won't write a policy on a home with live knob and tube. Most owners replace it for those reasons."
       },
       {
         "q": "Do you have to tear out all my walls?",
@@ -1235,10 +1235,10 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "electrical-inspections": {
     "image": "inspection",
     "meta": {
-      "title": "Electrical Safety Inspections in Spokane | Acorn Electric",
-      "description": "Electrical safety inspections for Spokane homes, with grounding, bonding and whole-home surge protection options. Understand the findings and the next steps."
+      "title": "Electrical Inspections in Spokane, WA | Acorn Electric",
+      "description": "Electrical safety inspections for Spokane homes, plus grounding, bonding and whole-home surge protection. Clear findings and next steps."
     },
-    "h1": "Home electrical inspections in Spokane",
+    "h1": "Electrical inspections in Spokane",
     "lede": "Something about the wiring doesn't sit right: an older house, a home inspector's note, an insurer's question, or a warm outlet. An electrical inspection tells you what's actually there and what, if anything, needs doing.",
     "problem": "You want to know your home's wiring is safe and up to code.",
     "story": [
@@ -1385,13 +1385,13 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     "image": "appliance",
     "meta": {
       "title": "Dedicated Circuit Installation in Spokane | Acorn Electric",
-      "description": "New heat pump, mini-split, induction range, dryer, freezer or shop equipment? Acorn Electric runs dedicated 120V and 240V circuits for Spokane homes."
+      "description": "New heat pump, mini-split, induction range, dryer or shop equipment? Acorn Electric runs dedicated 120-volt and 240-volt circuits for Spokane homes."
     },
     "h1": "Dedicated circuit installation in Spokane",
     "lede": "The new appliance is bought, or about to be. What's between you and using it is a circuit that doesn't exist yet. We'll check your panel, run the right circuit and hook it up properly.",
     "problem": "You bought a new appliance and there's no circuit to plug it into.",
     "story": [
-      "A lot of what people buy today needs its own circuit: heat pumps and mini-splits, induction ranges, electric dryers and water heaters, chest freezers, garage heaters, welders and shop tools. The installer often says 'you'll need an electrician for that part,' and that's where you get stuck.",
+      "A lot of what people buy today needs its own circuit: heat pumps and mini-splits, induction ranges, electric dryers and water heaters, chest freezers, garage heaters, welders and shop tools. The installer often says, “you'll need an electrician for that part,” and that's where you get stuck.",
       "We work out what the appliance needs from its installation manual, confirm your panel can supply it, and run a dedicated circuit with the right breaker, wire and disconnect, so the appliance installer can finish and you can use the thing you paid for."
     ],
     "signs": {
@@ -1498,10 +1498,10 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "subpanel-installation": {
     "image": "subpanel",
     "meta": {
-      "title": "Subpanel Installation in Spokane | Acorn Electric",
-      "description": "Subpanels for Spokane garages, shops, ADUs and basements. Feeder sizing, grounding and permits handled so the new space has the power it needs."
+      "title": "Subpanel Installation in Spokane, WA | Acorn Electric",
+      "description": "Subpanels for Spokane garages, shops, ADUs and basements. Acorn Electric sizes the feeder, handles grounding and permits, and powers the new space."
     },
-    "h1": "Subpanel installation for garages, shops and additions",
+    "h1": "Subpanel installation in Spokane",
     "lede": "You've got a shop, a detached garage, an ADU or a basement finish that needs real power, not an extension cord. A subpanel brings circuits to where you're working.",
     "problem": "Your garage, shop or new space needs its own power.",
     "story": [
@@ -1616,10 +1616,10 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
   "remodel-and-addition-wiring": {
     "image": "remodel",
     "meta": {
-      "title": "Remodel & Addition Electrical in Spokane, WA | Acorn Electric",
-      "description": "Kitchen and bath remodels, basements, additions and covered patios. Acorn Electric plans the lighting and circuits with you and wires it right for Spokane homes."
+      "title": "Remodel & Addition Wiring in Spokane | Acorn Electric",
+      "description": "Kitchen, bath, basement and addition wiring in Spokane. Acorn Electric plans lighting and circuits with you and wires it right while the walls are open."
     },
-    "h1": "Electrical for remodels and additions in Spokane",
+    "h1": "Remodel and addition wiring in Spokane",
     "lede": "You can picture the finished kitchen, the new bathroom or the covered patio. We help you get the lighting, outlets and circuits right while the walls are open, so it works the way you imagined when it's done.",
     "problem": "You're remodeling or adding on and need the electrical planned and done right.",
     "story": [
@@ -1731,9 +1731,9 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
     "image": "new-construction",
     "meta": {
       "title": "New Custom Home Electrical in Spokane, WA | Acorn Electric",
-      "description": "Electrical for new custom homes, shops and ADUs in the Spokane area. Acorn Electric plans the layout with you and wires it from temporary power to final inspection."
+      "description": "Electrical for new custom homes, shops and ADUs around Spokane. Acorn Electric plans the layout and wires it from temp power to final inspection."
     },
-    "h1": "Electrical for new custom homes in the Spokane area",
+    "h1": "New custom home electrical in Spokane",
     "lede": "You're building the house you'll live in for years. The electrical should fit how you actually live: where you charge the car, where the lights switch on, where you'll want power in ten years. We plan it with you and wire it right.",
     "problem": "You're building a custom home and want the electrical planned around you.",
     "story": [
@@ -1843,7 +1843,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       "title": "Service Mast Repair in Spokane, WA | Acorn Electric",
       "description": "Storm-bent or pulled-away service mast? We repair and replace masts, weatherheads and meter bases in Spokane and coordinate with your utility."
     },
-    "h1": "Service mast repair and replacement in Spokane",
+    "h1": "Service mast repair in Spokane",
     "lede": "A windstorm, a heavy snow slide or a tree limb bent the pipe on your roof where the power lines connect. Your utility won't reconnect until a licensed electrician repairs it. We make the repair and coordinate the reconnect.",
     "problem": "A storm or a falling limb damaged where the power connects to your house.",
     "story": [
@@ -1946,7 +1946,7 @@ const details: Record<string, Omit<Service, "slug" | "name" | "short" | "confirm
       },
       {
         "q": "Does homeowner's insurance cover mast repair?",
-        "a": "Storm damage often is, but policies differ. We're happy to document the damage and the repair for your claim. Check the specifics with your insurer."
+        "a": "It often covers storm damage, but policies differ. We're happy to document the damage and the repair for your claim. Check the specifics with your insurer."
       },
       {
         "q": "Does a mast repair need a permit?",

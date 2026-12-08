@@ -32,6 +32,13 @@ export function SiteFooter() {
                 </a>
               </dd>
             </div>
+            <div>
+              <dt className="label-mono text-[0.62rem] text-mist-400">Address</dt>
+              <dd className="mt-1 leading-relaxed text-mist-200">
+                {site.address.street}<br />
+                {site.address.city}, {site.address.region} {site.address.postalCode}
+              </dd>
+            </div>
             {site.hours.verified ? (
               <div>
                 <dt className="label-mono text-[0.62rem] text-mist-400">Office hours</dt>

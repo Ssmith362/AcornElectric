@@ -53,7 +53,7 @@ export default function AreasPage() {
                       {c.name}<span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-1">→</span>
                     </Link>
                   ) : (
-                    <span className={cls}>{c.name}</span>
+                    <span className={`${cls} font-normal text-ink-soft`}>{c.name}</span>
                   )}
                 </li>
               );

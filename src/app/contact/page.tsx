@@ -78,9 +78,16 @@ export default function ContactPage() {
                 </div>
               ) : null}
               <div>
+                <dt className="label-mono text-[0.62rem] text-mist-400">Address</dt>
+                <dd className="mt-1.5 text-mist-200 sm:mt-2">
+                  {site.address.street}<br />
+                  {site.address.city}, {site.address.region} {site.address.postalCode}
+                </dd>
+              </div>
+              <div>
                 <dt className="label-mono text-[0.62rem] text-mist-400">Service area</dt>
                 <dd className="mt-1.5 text-mist-200 sm:mt-2">
-                  Spokane and nearby: {communities.slice(1).map((c) => c.name).join(", ").replace(/, ([^,]+)$/, ", and $1")}.{" "}
+                  Spokane and nearby: {communities.slice(1).map((c) => c.name).join(", ").replace(/, ([^,]+)$/, " and $1")}.{" "}
                   <Link href="/areas" className="inline-block text-white underline underline-offset-4 hover:text-volt-300">
                     See service areas
                   </Link>

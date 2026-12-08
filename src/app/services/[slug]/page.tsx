@@ -54,7 +54,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row" data-reveal>
                 <ButtonLink href="#request" arrow>
-                  Get started
+                  Request service
                 </ButtonLink>
                 <ButtonAnchor href={tel} variant="outline-night">
                   <PhoneGlyph className="h-4 w-4 text-volt-400" /> {site.phone.value.display}
@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <h2 className="text-3xl leading-tight font-bold sm:text-4xl lg:text-5xl">{s.work.heading}</h2>
             {s.work.intro ? <p className="prose-acorn mt-4 sm:mt-5">{s.work.intro}</p> : null}
           </div>
-          <ol className="mt-8 grid border-t border-l border-ink/12 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
+          <ol className="mt-8 grid border-t border-l border-ink/12 sm:mt-12 md:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(12rem,1fr))]">
             {s.work.steps.map((st, i) => (
               <li key={st.title} className="border-r border-b border-ink/12 bg-mist-50 px-5 py-4 sm:p-7" data-reveal style={{ ["--reveal-i" as string]: i % 3 }}>
                 <span className="label-mono text-copper-700">Step {i + 1}</span>

@@ -8,7 +8,7 @@ export function RelatedServices({ slugs, title = "Often part of the same project
     <section className="border-t border-ink/10 bg-mist-100 py-12 sm:py-16" aria-labelledby="related-title">
       <div className="container-x">
         <h2 id="related-title" className="text-2xl font-bold sm:text-3xl">{title}</h2>
-        <ul className="mt-6 grid gap-px sm:mt-8 border border-ink/10 bg-ink/10 md:grid-cols-3">
+        <ul className="mt-6 grid gap-px sm:mt-8 border border-ink/10 bg-ink/10 md:grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
           {list.map((s) => (
             <li key={s.slug} className="bg-mist-50">
               <Link href={`/services/${s.slug}`} className="group flex h-full flex-col justify-between gap-3 p-5 hover:bg-peach-50 sm:gap-6 sm:p-6">

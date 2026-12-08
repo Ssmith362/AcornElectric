@@ -36,7 +36,7 @@ export function AreasBlock() {
           <SectionHead
             tone="night"
             label="Where we work"
-            title={<span id="areas-title">Spokane and eleven communities around it.</span>}
+            title={<span id="areas-title">Spokane and 11 communities around it.</span>}
             intro="Not sure we cover your address? Add your ZIP code to the request form and we'll confirm."
           />
           <Collapsible
