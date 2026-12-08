@@ -81,9 +81,14 @@ export function Hero() {
       </section>
 
       <section className="on-night bg-night-900 text-mist-100" aria-labelledby="ticket-title">
-        <div className="container-x py-6 sm:py-8">
-          <h2 id="ticket-title" className="sr-only">How Acorn handles your project</h2>
-          <ul role="list" className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4 sm:gap-x-8">
+        <div className="container-x grid gap-5 py-6 sm:py-8 lg:grid-cols-[minmax(11rem,0.55fr)_minmax(0,1.45fr)] lg:items-center lg:gap-9">
+          <div>
+            <p className="label-mono text-volt-400">What you can expect</p>
+            <h2 id="ticket-title" className="mt-1 text-[2.1rem] leading-none font-semibold">
+              Done right.
+            </h2>
+          </div>
+          <ul role="list" className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-4">
             {ticket.map((t) => (
               <li key={t.k} className="flex flex-col gap-1 border-l border-volt-500 pl-3.5">
                 <span className="font-display text-[1.06rem] leading-tight font-semibold">{t.k}</span>
