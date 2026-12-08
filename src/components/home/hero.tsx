@@ -53,7 +53,7 @@ export function Hero() {
               <span className="text-volt-400">Spokane.</span>
             </p>
             <p className="mt-5 max-w-[27ch] font-display text-[1.4rem] leading-[1.13] font-semibold sm:mt-6 sm:text-[1.75rem] md:text-[1.9rem]" data-reveal>
-              Straight answers and clean work, from one dead outlet to a whole new panel.
+              Taking care of the people behind every project.
             </p>
             <p className="mt-3 max-w-[48ch] text-[0.95rem] leading-[1.72] text-white/85 sm:mt-4" data-reveal>
               Electrical repairs, upgrades and installations for Spokane homes and businesses. Tell us what you&apos;re
