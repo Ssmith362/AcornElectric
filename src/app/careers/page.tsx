@@ -8,9 +8,9 @@ import { jobPostingSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Electrician Jobs in Spokane: Careers at Acorn Electric",
+  title: "Electrician Jobs in Spokane, WA | Acorn Electric",
   description:
-    "Acorn Electric is hiring an experienced residential electrician in Spokane. New vans, fully stocked tools, a team book club and room to move into leadership.",
+    "Acorn Electric is hiring an experienced residential electrician in Spokane. New vans, stocked tools, a team book club and room to grow into leadership.",
   path: "/careers",
 });
 
@@ -19,11 +19,11 @@ const offer = [
   { title: "Fully stocked tools", body: "The tools and materials to do the job right, provided. No buying your own to fill gaps." },
   {
     title: "A team that reads together",
-    body: "We have a team book club. We take personal growth as seriously as technical skill.",
+    body: "We read and talk about books together as a team, alongside the technical work.",
   },
   {
     title: "Room to lead",
-    body: "We're small and growing fast. People who take ownership here grow into running jobs, training others and managing.",
+    body: "We're small and we're busy. People who take ownership here can grow into running jobs, training others and managing.",
   },
 ];
 

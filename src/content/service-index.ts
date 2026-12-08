@@ -7,49 +7,49 @@ import type { Service } from "./types";
 export const serviceIndex: Pick<Service, "slug" | "name" | "short" | "confirmed">[] = [
   {
     "slug": "electrical-repair",
-    "name": "Electrical repairs, outlets and troubleshooting",
-    "short": "Repairs & outlets",
+    "name": "Electrical repairs",
+    "short": "Electrical repairs",
     "confirmed": true
   },
   {
     "slug": "electrical-panel-upgrades",
-    "name": "Electrical panel and service upgrades",
-    "short": "Panel & service upgrades",
+    "name": "Panel upgrades",
+    "short": "Panel upgrades",
     "confirmed": true
   },
   {
     "slug": "ev-charger-installation",
     "name": "EV charger installation",
-    "short": "EV chargers",
+    "short": "EV charger installation",
     "confirmed": true
   },
   {
     "slug": "generator-installation",
-    "name": "Generator installation and backup power",
-    "short": "Backup power & generators",
+    "name": "Generator installation",
+    "short": "Generator installation",
     "confirmed": true
   },
   {
     "slug": "ceiling-fan-installation",
     "name": "Ceiling and attic fan installation",
-    "short": "Ceiling & attic fans",
+    "short": "Ceiling and attic fan installation",
     "confirmed": true
   },
   {
     "slug": "commercial-electrical",
     "name": "Commercial electrical",
-    "short": "Commercial",
+    "short": "Commercial electrical",
     "confirmed": true
   },
   {
     "slug": "bathroom-fan-replacement",
-    "name": "Bathroom exhaust fan replacement and installation",
-    "short": "Bathroom fans",
+    "name": "Bathroom fan replacement",
+    "short": "Bathroom fan replacement",
     "confirmed": true
   },
   {
     "slug": "lighting-installation",
-    "name": "Indoor and outdoor lighting installation",
+    "name": "Lighting installation",
     "short": "Lighting installation",
     "confirmed": true
   },
@@ -61,38 +61,38 @@ export const serviceIndex: Pick<Service, "slug" | "name" | "short" | "confirmed"
   },
   {
     "slug": "knob-and-tube-rewiring",
-    "name": "Knob and tube replacement and rewiring",
-    "short": "Knob & tube replacement",
+    "name": "Knob and tube replacement",
+    "short": "Knob and tube replacement",
     "confirmed": true
   },
   {
     "slug": "electrical-inspections",
-    "name": "Electrical safety inspections and protection",
-    "short": "Safety inspections",
+    "name": "Electrical inspections",
+    "short": "Electrical inspections",
     "confirmed": true
   },
   {
     "slug": "dedicated-appliance-circuits",
-    "name": "Dedicated circuits for appliances and equipment",
-    "short": "Dedicated circuits",
+    "name": "Dedicated circuit installation",
+    "short": "Dedicated circuit installation",
     "confirmed": true
   },
   {
     "slug": "subpanel-installation",
     "name": "Subpanel installation",
-    "short": "Subpanels",
+    "short": "Subpanel installation",
     "confirmed": true
   },
   {
     "slug": "remodel-and-addition-wiring",
-    "name": "Remodel and addition electrical",
-    "short": "Remodels & additions",
+    "name": "Remodel and addition wiring",
+    "short": "Remodel and addition wiring",
     "confirmed": true
   },
   {
     "slug": "new-home-electrical",
     "name": "New custom home electrical",
-    "short": "New home wiring",
+    "short": "New custom home electrical",
     "confirmed": true
   },
   {

@@ -22,7 +22,7 @@ export function Breadcrumbs({ trail, tone = "dark" }: { trail: Crumb[]; tone?: "
                   </span>
                 ) : (
                   <>
-                    <Link href={c.path} className="underline-offset-4 hover:underline">
+                    <Link href={c.path} className="inline-flex min-h-11 items-center underline-offset-4 hover:underline">
                       {c.name}
                     </Link>
                     <span aria-hidden="true" className="text-copper-400">/</span>

@@ -8,8 +8,7 @@ import { site } from "./site";
 /**
  * JSON-LD builders. Rules, enforced here so no page can break them:
  *   - Unverified facts (see `verified` in src/lib/site.ts) are left out.
- *   - No street address until Acorn resolves which one is real; until then
- *     the business address is city-level only (Spokane, WA).
+ *   - Address matches the public Google Business Profile listing.
  *   - No aggregateRating / review markup for Acorn's own reviews. Google
  *     treats self-serving review markup on a LocalBusiness as ineligible.
  *   - Opening hours only when confirmed; no prices or emergency claims.
@@ -19,7 +18,7 @@ export const BUSINESS_ID = `${BASE_URL}/#business`;
 
 function served() {
   return communities.map(({ name }) => ({
-    "@type": "City",
+    "@type": name === "North Spokane" || name === "South Hill" ? "Place" : "City",
     name: `${name}, WA`,
   }));
 }
@@ -48,23 +47,19 @@ export function businessSchema() {
           },
         }
       : {}),
-    // Google requires `address` on LocalBusiness. Until a street address is
-    // confirmed, send the city-level address the site already shows.
-    address: addr
-      ? {
-          "@type": "PostalAddress",
-          streetAddress: addr.street,
-          addressLocality: addr.city,
-          addressRegion: addr.region,
-          postalCode: addr.postalCode,
-          addressCountry: "US",
-        }
-      : {
-          "@type": "PostalAddress",
-          addressLocality: site.baseCity,
-          addressRegion: site.region,
-          addressCountry: "US",
-        },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: addr.street,
+      addressLocality: addr.city,
+      addressRegion: addr.region,
+      postalCode: addr.postalCode,
+      addressCountry: "US",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: addr.latitude,
+      longitude: addr.longitude,
+    },
     areaServed: served(),
     ...(site.hours.verified
       ? {

@@ -14,7 +14,7 @@ Status key: ✅ confirmed · 🟡 sourced but unconfirmed · ❌ unknown
 | Owner | Eric Beisley | ✅ | Eric's email signature, Oct 16 2026 |
 | Phone | (509) 808-1925 | ✅ | Eric's email signature, Oct 16 2026 |
 | Public email | eric@callacornelectric.com | ✅ | Eric's email signature. Still set where form leads/applications go (`LEADS_TO`, `CAREERS_TO`) |
-| **Public address** | *not published* | ❌ | Site lists 4615 E 6th Ave, Spokane Valley; Google reportedly lists 3707 E Decatur Ave #2, Spokane. Decide which is real, and whether to show an address at all (service-area business). Update Google Business Profile to match |
+| **Public address** | 3707 E Decatur Ave, Suite 2, Spokane, WA 99217 | ✅ | Public Google Business Profile listing; owner authorized using this address on the site (Dec 2026). Do not replace with the old website address |
 | **WA contractor license #** | ACORNEL752C5 | 🟡 | Third-party listing only. Verify on https://secure.lni.wa.gov/verify/ |
 | Hours | Mon–Sat 8 a.m.–5 p.m., Sun closed | ✅ | Google Business Profile hours, confirmed by the owner (Nov 2026). Contact page, footer and schema |
 | Emergency / after-hours service | *not claimed anywhere* | ❌ | Old site mentions "emergency services". Don't add until confirmed, with real availability |

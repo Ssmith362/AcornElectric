@@ -54,8 +54,8 @@ export const areas: Area[] = [
         a: "Yes. North Spokane is part of our service area. Send your address or ZIP code with your request and we'll confirm yours.",
       },
       {
-        q: "Who issues the permit for my North Spokane address?",
-        a: "If you're inside Spokane city limits, the City of Spokane. If you're in unincorporated Spokane County, usually Washington L&I. We check the address and handle it either way.",
+        q: "Is my address inside Spokane city limits?",
+        a: "North Spokane crosses the city line. Share your address and we'll confirm whether the City of Spokane or Washington L&I handles the permit.",
       },
     ],
   },
@@ -93,8 +93,8 @@ export const areas: Area[] = [
         a: "Yes. Mead is part of our service area. Send your address or ZIP code with your request and we'll confirm yours.",
       },
       {
-        q: "Can you run power to a shop at the back of the property?",
-        a: "Yes, that's a common Mead project. Tell us the distance and what's between the house and the shop, and we'll plan the route.",
+        q: "Is my area served by Avista or Inland Power?",
+        a: "It depends on the address. Send it with your request and we'll confirm the utility before planning service or mast work.",
       },
     ],
   },
@@ -105,7 +105,7 @@ export const areas: Area[] = [
     meta: {
       title: "Electrician in Spokane Valley, WA | Acorn Electric",
       description:
-        "Electrical repairs and installations for Spokane Valley homes and businesses. Panels, lighting, EV chargers and more. Ask Acorn Electric about your project.",
+        "Electrical repairs and installs for Spokane Valley homes and businesses: panels, lighting, EV chargers and more. Ask Acorn Electric about your project.",
     },
     h1: "Electrician for Spokane Valley homes and businesses",
     lede:
@@ -128,8 +128,8 @@ export const areas: Area[] = [
     featured: ["electrical-panel-upgrades", "hot-tub-wiring", "lighting-installation", "electrical-repair"],
     faqs: [
       {
-        q: "Do you serve Spokane Valley?",
-        a: "Yes. Spokane Valley is part of our service area. Send your address or ZIP code with your request and we'll confirm yours.",
+        q: "My house is on the Valley side of Sullivan. Who pulls the permit?",
+        a: "Permit jurisdiction depends on the exact address. Send it with your request and we'll confirm whether Washington L&I handles the work.",
       },
     ],
   },
