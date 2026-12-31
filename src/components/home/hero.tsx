@@ -19,40 +19,40 @@ export function Hero() {
   return (
     <>
       <section
-        className="on-night relative isolate flex flex-col overflow-hidden bg-night-950 text-white md:min-h-[max(clamp(42rem,57vw,52rem),50vw)] md:flex-row md:items-end"
+        className="on-night relative isolate flex flex-col overflow-hidden bg-night-950 text-white lg:min-h-[max(clamp(42rem,57vw,52rem),50vw)] lg:flex-row lg:items-end"
         aria-labelledby="hero-title"
       >
         {/* Phones and tablets: the truck sits above the copy so it's never hidden. Desktop: full bleed behind it; the 50vw height floor retains both the roof sign and truck when the photo is cropped on wider monitors. */}
-        <div className="hero-photo relative aspect-[16/10] w-full md:absolute md:inset-0 md:-z-20 md:aspect-auto">
+        <div className="hero-photo relative aspect-[16/10] w-full lg:absolute lg:inset-0 lg:-z-20 lg:aspect-auto">
           <Image
             src={truck.src}
             alt={truck.alt}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[60%_55%] saturate-[.9] md:object-[54%_12%]"
+            className="object-cover object-[75%_55%] saturate-[.9] lg:object-[70%_12%] xl:object-[54%_12%]"
           />
         </div>
         <div
           aria-hidden="true"
-          className="hero-shade absolute inset-0 -z-10 hidden md:block"
+          className="hero-shade absolute inset-0 -z-10 hidden lg:block"
         />
 
-        <div className="container-x relative -mt-6 pb-24 sm:-mt-10 sm:pb-24 md:mt-0 md:pt-28 md:pb-24">
+        <div className="container-x relative -mt-6 pb-24 sm:-mt-10 sm:pb-24 lg:mt-0 lg:pt-28 lg:pb-24">
           <div className="max-w-[38rem]">
             {/* The H1 is the small label: it names the trade for search while the big line stays the visual headline. */}
             <h1 id="hero-title" className="label-mono text-volt-300" data-reveal>
               Licensed electrician in Spokane, WA
             </h1>
             <p
-              className="mt-4 font-display text-[4rem] leading-[0.84] font-semibold tracking-[-0.045em] sm:mt-5 sm:text-[6rem] md:text-[clamp(5rem,9vw,8.75rem)]"
+              className="mt-4 font-display text-[4rem] leading-[0.84] font-semibold tracking-[-0.045em] sm:mt-5 sm:text-[6rem] lg:text-[clamp(5rem,9vw,8.75rem)]"
               data-reveal
             >
               Powering
               <br />
               <span className="text-volt-400">Spokane.</span>
             </p>
-            <p className="mt-5 max-w-[27ch] font-display text-[1.4rem] leading-[1.13] font-semibold sm:mt-6 sm:text-[1.75rem] md:text-[1.9rem]" data-reveal>
+            <p className="mt-5 max-w-[27ch] font-display text-[1.4rem] leading-[1.13] font-semibold sm:mt-6 sm:text-[1.75rem] lg:text-[1.9rem]" data-reveal>
               Taking care of the people behind every project.
             </p>
             <p className="mt-3 max-w-[48ch] text-[0.95rem] leading-[1.72] text-white/85 sm:mt-4" data-reveal>
