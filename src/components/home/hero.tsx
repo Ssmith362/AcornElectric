@@ -19,10 +19,10 @@ export function Hero() {
   return (
     <>
       <section
-        className="on-night relative isolate flex flex-col overflow-hidden bg-night-950 text-white md:min-h-[clamp(42rem,57vw,52rem)] md:flex-row md:items-end"
+        className="on-night relative isolate flex flex-col overflow-hidden bg-night-950 text-white md:min-h-[max(clamp(42rem,57vw,52rem),50vw)] md:flex-row md:items-end"
         aria-labelledby="hero-title"
       >
-        {/* Phones and tablets: the truck sits above the copy so it's never hidden. Desktop: full bleed behind it. */}
+        {/* Phones and tablets: the truck sits above the copy so it's never hidden. Desktop: full bleed behind it; the 50vw height floor retains both the roof sign and truck when the photo is cropped on wider monitors. */}
         <div className="hero-photo relative aspect-[16/10] w-full md:absolute md:inset-0 md:-z-20 md:aspect-auto">
           <Image
             src={truck.src}
@@ -30,7 +30,7 @@ export function Hero() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[60%_55%] saturate-[.9] md:object-[54%_57%]"
+            className="object-cover object-[60%_55%] saturate-[.9] md:object-[54%_12%]"
           />
         </div>
         <div
