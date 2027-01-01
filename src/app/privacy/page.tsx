@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
-import { mailto, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -96,11 +97,11 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 We don&apos;t sell your information or share it for marketing. You don&apos;t have to use the form:
                 you can call {site.phone.value.display} instead. To ask what we have from you, or to have your messages
-                and files deleted from our email, write to{" "}
-                <a href={mailto} className="underline">
-                  {site.email.value}
-                </a>
-                .
+                and files deleted from our email, use our{" "}
+                <Link href="/contact#service-request" className="underline">
+                  contact form
+                </Link>
+                {" "}or call us at the number above.
               </p>
             </section>
           </div>

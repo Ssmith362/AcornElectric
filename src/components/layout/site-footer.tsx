@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/ui/logo";
 import { communities } from "@/content/areas";
-import { mailto, site, tel } from "@/lib/site";
+import { site, tel } from "@/lib/site";
 import { serviceNav } from "./nav";
 
 export function SiteFooter() {
@@ -25,11 +25,11 @@ export function SiteFooter() {
               </dd>
             </div>
             <div>
-              <dt className="label-mono text-[0.62rem] text-mist-400">Email</dt>
+              <dt className="label-mono text-[0.62rem] text-mist-400">Message</dt>
               <dd className="flex flex-wrap items-center gap-2">
-                <a href={mailto} className="inline-block py-1 text-white underline-offset-4 hover:underline">
-                  {site.email.value}
-                </a>
+                <Link href="/contact#service-request" className="inline-flex min-h-11 items-center text-white underline underline-offset-4 hover:text-volt-300">
+                  Send a service request
+                </Link>
               </dd>
             </div>
             <div>

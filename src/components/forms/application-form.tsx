@@ -5,7 +5,7 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { certificateOptions, openings } from "@/content/careers";
 import { RESUME_FILE as RESUME, resumeKindFromName } from "@/lib/forms/attachments";
 import { EXPERIENCE_OPTIONS, LIMITS, validateApplication, type Errors } from "@/lib/forms/rules";
-import { mailto, site, tel } from "@/lib/site";
+import { site, tel } from "@/lib/site";
 import { Field, Honeypot, RadioPair, RequiredNote, SendProblem, describedBy, inputCls } from "./fields";
 import { postForm } from "./post-form";
 
@@ -185,15 +185,11 @@ export function ApplicationForm() {
       {state === "unconfigured" || state === "failed" || state === "ratelimited" ? (
         <div className="mt-6">
           <SendProblem status={state}>
-            Everything you entered is still here, so you can try again. Or email your details and resume to{" "}
-            <a href={`${mailto}?subject=${encodeURIComponent(`Application: ${v.opening}`)}`} className="font-semibold text-ink underline">
-              {site.email.value}
-            </a>{" "}
-            or call{" "}
+            Everything you entered is still here, so you can try again. If the form still won&apos;t send, call{" "}
             <a href={tel} className="font-semibold text-ink underline">
               {site.phone.value.display}
             </a>
-            .
+            {" "}to arrange how to send your details and resume.
           </SendProblem>
         </div>
       ) : null}

@@ -34,7 +34,6 @@ export function businessSchema() {
     image: absoluteUrl("/images/acorn-truck-washington-water-power.webp"),
     logo: absoluteUrl("/brand/acorn-logo-horizontal-640.webp"),
     ...(site.phone.verified ? { telephone: site.phone.value.e164 } : {}),
-    ...(site.email.verified ? { email: site.email.value } : {}),
     ...(site.legalName.verified ? { legalName: site.legalName.value } : {}),
     ...(site.owner.verified ? { employee: { "@type": "Person", name: site.owner.value, jobTitle: "Owner" } } : {}),
     ...(site.license.verified

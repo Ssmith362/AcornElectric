@@ -6,7 +6,7 @@ import { SERVICE_ATTACHMENTS } from "@/lib/forms/attachments";
 import { trackLead } from "@/lib/analytics";
 import { readFirstTouch } from "@/lib/first-touch";
 import { CONTACT_METHODS, LIMITS, contactRequirements, validateInquiry, type Errors } from "@/lib/forms/rules";
-import { mailto, site, tel } from "@/lib/site";
+import { site, tel } from "@/lib/site";
 import { AttachmentPicker, type PickedFile } from "./attachment-picker";
 import { Field, Honeypot, RequiredNote, SendProblem, describedBy, inputCls } from "./fields";
 import { postForm } from "./post-form";
@@ -137,11 +137,6 @@ export function ServiceRequestForm({
   }
 
   const sending = state === "sending";
-  const fallbackBody = encodeURIComponent(
-    `Name: ${values.name}\nPhone: ${values.phone}\nEmail: ${values.email}\nAddress/ZIP: ${values.location}\nBest way to reach me: ${values.contactMethod}\n\n${values.message}${
-      files.length ? "\n\n(I'll attach my photos/PDFs to this email.)" : ""
-    }`,
-  );
 
   return (
     <form
@@ -309,12 +304,7 @@ export function ServiceRequestForm({
             Everything you entered is still here, so you can try again. Or call{" "}
             <a href={tel} className="font-semibold text-ink underline">
               {site.phone.value.display}
-            </a>
-            , or{" "}
-            <a href={`${mailto}?subject=${encodeURIComponent("Service request")}&body=${fallbackBody}`} className="font-semibold text-ink underline">
-              email your request
-            </a>{" "}
-            (we&apos;ve filled in what you typed{files.length ? "; attach your files to that email" : ""}).
+            </a>.
           </SendProblem>
         </div>
       ) : null}

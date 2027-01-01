@@ -12,6 +12,6 @@ export const lastModified = {
   servicePages: "2026-12-08",
   areasIndex: "2026-12-08",
   areaPages: "2026-12-08",
-  careers: "2026-12-08",
-  contact: "2026-12-08",
+  careers: "2027-01-01",
+  contact: "2027-01-01",
 } as const;

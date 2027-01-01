@@ -32,11 +32,7 @@ export const site = {
     // Source: Eric's email signature (Oct 16 2026), current website and license listing all agree.
   } as Fact<{ display: string; e164: string }>,
 
-  email: {
-    value: "eric@callacornelectric.com",
-    verified: true,
-    // Source: Eric's business email (signature, Oct 16 2026). Form leads go wherever LEADS_TO points.
-  } as Fact<string>,
+  // Form delivery addresses are configured server-side, never sent to the browser.
 
   /** Public address shown on the Google Business Profile listing. */
   address: {
@@ -105,4 +101,3 @@ export const site = {
 } as const;
 
 export const tel = `tel:${site.phone.value.e164}`;
-export const mailto = `mailto:${site.email.value}`;

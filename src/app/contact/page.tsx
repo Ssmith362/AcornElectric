@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { PhoneGlyph } from "@/components/ui/button";
 import { communities } from "@/content/areas";
 import { pageMetadata } from "@/lib/seo";
-import { mailto, site, tel } from "@/lib/site";
+import { site, tel } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "Request Electrical Service in Spokane | Acorn Electric",
@@ -40,7 +40,7 @@ export default function ContactPage() {
           </div>
 
           <div className="lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
-            <div className="shadow-[0_30px_80px_-20px_rgb(0_0_0/.7)]">
+            <div id="service-request" className="scroll-mt-28 shadow-[0_30px_80px_-20px_rgb(0_0_0/.7)]">
               <ServiceRequestForm source="/contact" heading="Request service" headingLevel={2} />
             </div>
           </div>
@@ -58,10 +58,10 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt className="label-mono text-[0.62rem] text-mist-400">Email</dt>
+                <dt className="label-mono text-[0.62rem] text-mist-400">Message</dt>
                 <dd className="mt-1.5 flex flex-wrap items-center gap-3 sm:mt-2">
-                  <a href={mailto} className="inline-block py-1 text-lg underline underline-offset-4 hover:text-volt-300">
-                    {site.email.value}
+                  <a href="#service-request" className="inline-flex min-h-11 items-center text-lg underline underline-offset-4 hover:text-volt-300">
+                    Send a service request
                   </a>
                 </dd>
               </div>

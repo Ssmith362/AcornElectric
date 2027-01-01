@@ -1,5 +1,4 @@
 import "server-only";
-import { site } from "../site.ts";
 
 /**
  * Sends form submissions by email through Resend (https://resend.com), using
@@ -7,11 +6,11 @@ import { site } from "../site.ts";
  *
  * Environment variables (server-only, never NEXT_PUBLIC_):
  *   RESEND_API_KEY   API key from Resend
- *   MAIL_FROM        Verified sender, e.g. "Acorn Electric website <website@send.callacornelectric.com>"
- *   LEADS_TO         Service requests. Defaults to Acorn's business inbox (site.email).
- *   CAREERS_TO       Applications. Defaults to LEADS_TO, then the business inbox.
+ *   MAIL_FROM        Verified sender with business-specific display name.
+ *   LEADS_TO         Required private service-request recipient(s).
+ *   CAREERS_TO       Applications. Defaults to LEADS_TO.
  *
- * If the key or sender is missing, sendMail() returns "unconfigured" and the
+ * If the key, sender or recipient is missing, sendMail() returns "unconfigured" and the
  * API answers 503, so the visitor is told plainly to call instead. Nothing is
  * ever reported as sent when it wasn't.
  *
@@ -38,9 +37,9 @@ export type MailInput = {
 type Env = Record<string, string | undefined>;
 
 export function recipients(kind: MailInput["to"], env: Env = process.env) {
-  const leads = env.LEADS_TO?.trim() || site.email.value;
+  const leads = env.LEADS_TO?.trim() || "";
   // "review" is only used when SPAM_REVIEW_TO is set (see handleInquiry); the
-  // fallback to leads means a flagged request can never go nowhere.
+  // fallback to the configured lead inbox; absent recipients fail closed.
   const list =
     kind === "careers" ? env.CAREERS_TO?.trim() || leads : kind === "review" ? env.SPAM_REVIEW_TO?.trim() || leads : leads;
   return list

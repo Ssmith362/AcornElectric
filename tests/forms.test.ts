@@ -86,6 +86,7 @@ beforeEach(() => {
   for (const k of ["MAIL_TRANSPORT", "LEADS_TO", "CAREERS_TO", "SPAM_REVIEW_TO", "VERCEL_ENV"]) delete process.env[k];
   process.env.RESEND_API_KEY = "re_test_not_a_real_key";
   process.env.MAIL_FROM = "Acorn Electric website <website@send.example.test>";
+  process.env.LEADS_TO = "office@example.invalid";
   globalThis.fetch = (async (url: string | URL, init?: RequestInit) => {
     sent.push({ url: String(url), body: JSON.parse(String(init?.body)) });
     return new Response(providerStatus === 200 ? '{"id":"test"}' : '{"message":"bad"}', { status: providerStatus });
@@ -161,7 +162,7 @@ describe("contact requirements follow the chosen method", () => {
 /* -------------------------------------------------------- inquiry endpoint */
 
 describe("POST /api/inquiry", () => {
-  test("delivers details and attachments to Acorn's inbox by default", async () => {
+  test("delivers details and attachments to the configured private inbox", async () => {
     const res = await handleInquiry(
       post("/api/inquiry", inquiry({ email: "pat@example.com" }), [
         ["attachments", file(JPEG, "../panel photo.jpg", "image/jpeg")],
@@ -173,7 +174,7 @@ describe("POST /api/inquiry", () => {
     assert.equal(sent.length, 1);
     const body = sent[0].body as { to: string[]; reply_to: string; text: string; attachments: { filename: string; content: string; content_type: string }[] };
     assert.equal(sent[0].url, "https://api.resend.com/emails");
-    assert.deepEqual(body.to, ["eric@callacornelectric.com"]);
+    assert.deepEqual(body.to, ["office@example.invalid"]);
     assert.equal(body.reply_to, "pat@example.com");
     assert.deepEqual(
       body.attachments.map((a) => [a.filename, a.content_type]),
@@ -187,7 +188,7 @@ describe("POST /api/inquiry", () => {
     assert.match(body.text, /Attachments: panel_photo\.jpg, charger_spec\.pdf, label\.png/);
   });
 
-  test("LEADS_TO overrides the recipient", async () => {
+  test("LEADS_TO configures the recipient(s)", async () => {
     process.env.LEADS_TO = "office@example.test, eric@example.test";
     assert.deepEqual(recipients("leads"), ["office@example.test", "eric@example.test"]);
     assert.deepEqual(recipients("careers"), ["office@example.test", "eric@example.test"]);
@@ -287,6 +288,15 @@ describe("POST /api/inquiry", () => {
     assert.doesNotMatch(String(sent[1].body.text), /Spam check/);
   });
 
+  test("missing private recipient fails closed with no delivery", async () => {
+    delete process.env.LEADS_TO;
+    assert.deepEqual(recipients("leads"), []);
+    assert.deepEqual(recipients("careers"), []);
+    const res = await handleInquiry(post("/api/inquiry", inquiry()));
+    assert.equal(res.status, 503);
+    assert.equal(sent.length, 0);
+  });
+
   test("missing email configuration answers 503", async () => {
     delete process.env.RESEND_API_KEY;
     const res = await handleInquiry(post("/api/inquiry", inquiry()));
@@ -321,11 +331,11 @@ describe("POST /api/inquiry", () => {
 /* ---------------------------------------------------------- careers endpoint */
 
 describe("POST /api/apply", () => {
-  test("delivers the application and resume to Acorn's inbox by default", async () => {
+  test("delivers the application and resume to the configured private inbox", async () => {
     const res = await handleApplication(post("/api/apply", application(), [["resume", file(PDF, "Sam Resume.pdf", "application/pdf")]]));
     assert.equal(res.status, 200);
     const body = sent[0].body as { to: string[]; attachments: { filename: string; content_type: string }[] };
-    assert.deepEqual(body.to, ["eric@callacornelectric.com"]);
+    assert.deepEqual(body.to, ["office@example.invalid"]);
     assert.deepEqual(body.attachments.map((a) => [a.filename, a.content_type]), [["Sam_Resume.pdf", "application/pdf"]]);
   });
 
